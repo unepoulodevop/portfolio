@@ -30,9 +30,9 @@ update-manifest:
   script:
     - git clone https://oauth2:$MANIFEST_REPO_TOKEN@gitlab.com/Elegantedev2.0/portfolio-k8s-manifests.git
     - cd portfolio-k8s-manifests
-    - sed -i "s|$IMAGE_NAME:.*|$IMAGE_NAME:$IMAGE_TAG|g" portfolio/deployment.yaml
+    - sed -i "s|image:.*portfolio-aicha.*|image:\ unepoulodevop/portfolio-aicha:$CI_COMMIT_SHORT_SHA|g" portfolio/deployment.yaml
     - git add .
-    - git commit -m "ci: update portfolio image to $IMAGE_TAG"
+    - git commit -m "ci update image to $CI_COMMIT_SHORT_SHA"
     - git push
   only:
     - main
