@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aissatou Ka — Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg:        #F7F5FF;
+    --surface:   #FFFFFF;
+    --surface2:  #EEF0FF;
+    --purple:    #7C4DFF;
+    --purple-lt: #A07BFF;
+    --coral:     #FF6B6B;
+    --teal:      #00BFA5;
+    --text:      #1A1035;
+    --muted:     #7A708E;
+    --border:    #DDD8F5;
+    --font-display: 'Playfair Display', Georgia, serif;
+    --font-body:    'Inter', system-ui, sans-serif;
+  }
+
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 1.1rem 4rem;
+    background: rgba(247,245,255,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo {
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    color: var(--purple);
+    font-weight: 700;
+  }
+  .nav-links { display: flex; gap: 2.2rem; list-style: none; }
+  .nav-links a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 0.83rem;
+    font-weight: 500;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--purple); }
+
+  /* ── HERO ── */
+  #hero {
+    min-height: 100vh;
+    display: flex; align-items: center;
+    padding: 8rem 4rem 4rem;
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(135deg, #F7F5FF 60%, #FFE8E8 100%);
+  }
+  .hero-blob {
+    position: absolute; right: -80px; top: 50%;
+    transform: translateY(-50%);
+    width: clamp(380px, 50vw, 680px);
+    height: clamp(380px, 50vw, 680px);
+    border-radius: 60% 40% 55% 45% / 50% 60% 40% 50%;
+    background: linear-gradient(135deg, rgba(124,77,255,0.12), rgba(255,107,107,0.1));
+    pointer-events: none;
+  }
+  .hero-initials-bg {
+    position: absolute; right: 4rem; top: 50%;
+    transform: translateY(-50%);
+    font-family: var(--font-display);
+    font-size: clamp(9rem, 20vw, 20rem);
+    font-weight: 700;
+    color: rgba(124,77,255,0.07);
+    pointer-events: none;
+    user-select: none;
+    line-height: 1;
+  }
+  .hero-content { position: relative; z-index: 1; max-width: 680px; }
+  .hero-eyebrow {
+    color: var(--purple);
+    font-size: 0.78rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    font-weight: 600;
+    margin-bottom: 1rem;
+    display: flex; align-items: center; gap: 0.7rem;
+  }
+  .hero-eyebrow::before {
+    content: '';
+    display: block; width: 28px; height: 2px;
+    background: var(--coral);
+    border-radius: 2px;
+  }
+  h1 {
+    font-family: var(--font-display);
+    font-size: clamp(2.8rem, 6vw, 5rem);
+    font-weight: 700;
+    line-height: 1.1;
+    margin-bottom: 1.4rem;
+    color: var(--text);
+  }
+  h1 em { color: var(--purple); font-style: normal; }
+  .hero-desc {
+    font-size: 1.05rem;
+    color: var(--muted);
+    max-width: 500px;
+    margin-bottom: 2.4rem;
+    line-height: 1.85;
+  }
+  .btn-group { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn {
+    display: inline-block;
+    padding: 0.75rem 1.8rem;
+    font-size: 0.83rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border-radius: 50px;
+    transition: all 0.22s;
+    cursor: pointer;
+    border: none;
+  }
+  .btn-primary {
+    background: var(--purple);
+    color: #fff;
+    box-shadow: 0 4px 18px rgba(124,77,255,0.3);
+  }
+  .btn-primary:hover { background: var(--purple-lt); box-shadow: 0 6px 22px rgba(124,77,255,0.4); transform: translateY(-1px); }
+  .btn-outline {
+    background: transparent;
+    color: var(--text);
+    border: 1.5px solid var(--border);
+  }
+  .btn-outline:hover { border-color: var(--purple); color: var(--purple); }
+
+  /* ── SECTIONS ── */
+  section { padding: 6rem 4rem; }
+  .section-inner { max-width: 1100px; margin: 0 auto; }
+  .section-header { margin-bottom: 3.5rem; }
+  .section-label {
+    color: var(--coral);
+    font-size: 0.73rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+  }
+  h2 {
+    font-family: var(--font-display);
+    font-size: clamp(1.8rem, 3.5vw, 2.5rem);
+    font-weight: 700;
+    color: var(--text);
+    line-height: 1.2;
+  }
+  .divider {
+    width: 44px; height: 3px;
+    background: linear-gradient(90deg, var(--purple), var(--coral));
+    border-radius: 4px;
+    margin-top: 0.9rem;
+  }
+
+  /* ── À PROPOS ── */
+  #about { background: var(--surface); }
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr;
+    gap: 5rem;
+    align-items: center;
+  }
+  .about-avatar {
+    aspect-ratio: 1;
+    max-width: 300px;
+    border-radius: 32px;
+    background: linear-gradient(135deg, var(--surface2), #FFE8E8);
+    display: flex; align-items: center; justify-content: center;
+    border: 2px solid var(--border);
+    position: relative;
+    overflow: hidden;
+  }
+  .avatar-initials {
+    font-family: var(--font-display);
+    font-size: 5.5rem;
+    font-weight: 700;
+    background: linear-gradient(135deg, var(--purple), var(--coral));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .about-text p {
+    color: var(--muted);
+    margin-bottom: 1.1rem;
+    font-size: 0.97rem;
+  }
+  .about-text p:first-of-type { color: var(--text); font-size: 1.03rem; font-weight: 500; }
+  .about-chips { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1.6rem; }
+  .chip {
+    padding: 0.35rem 1rem;
+    border: 1.5px solid var(--border);
+    border-radius: 50px;
+    font-size: 0.77rem;
+    color: var(--purple);
+    background: var(--surface2);
+    font-weight: 600;
+  }
+
+  /* ── COMPÉTENCES ── */
+  #skills { background: var(--bg); }
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1.4rem;
+  }
+  .skill-card {
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    border-radius: 16px;
+    padding: 1.8rem;
+    transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s;
+  }
+  .skill-card:hover {
+    border-color: var(--purple);
+    box-shadow: 0 8px 28px rgba(124,77,255,0.1);
+    transform: translateY(-3px);
+  }
+  .skill-card-icon { font-size: 1.8rem; margin-bottom: 1rem; }
+  .skill-card h3 {
+    font-family: var(--font-display);
+    font-size: 1.05rem;
+    margin-bottom: 0.5rem;
+    color: var(--text);
+  }
+  .skill-card p { color: var(--muted); font-size: 0.86rem; }
+  .skill-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.9rem; }
+  .skill-tag {
+    font-size: 0.7rem;
+    color: var(--purple);
+    background: var(--surface2);
+    border: 1px solid rgba(124,77,255,0.25);
+    padding: 0.2rem 0.65rem;
+    border-radius: 50px;
+    font-weight: 600;
+  }
+
+  /* ── EXPÉRIENCES ── */
+  #experience { background: var(--surface2); }
+  .timeline { position: relative; padding-left: 2rem; }
+  .timeline::before {
+    content: '';
+    position: absolute; left: 0; top: 0; bottom: 0;
+    width: 2px;
+    background: linear-gradient(to bottom, var(--purple), var(--coral), transparent);
+    border-radius: 2px;
+  }
+  .timeline-item {
+    position: relative;
+    margin-bottom: 3rem;
+    padding-left: 1.8rem;
+  }
+  .timeline-item::before {
+    content: '';
+    position: absolute; left: -2.45rem; top: 0.4rem;
+    width: 12px; height: 12px;
+    border-radius: 50%;
+    background: var(--purple);
+    box-shadow: 0 0 0 4px rgba(124,77,255,0.15);
+  }
+  .timeline-meta {
+    font-size: 0.73rem;
+    color: var(--coral);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    font-weight: 700;
+    margin-bottom: 0.25rem;
+  }
+  .timeline-item h3 {
+    font-family: var(--font-display);
+    font-size: 1.18rem;
+    margin-bottom: 0.2rem;
+    color: var(--text);
+  }
+  .timeline-company { font-size: 0.86rem; color: var(--muted); margin-bottom: 0.7rem; }
+  .timeline-item p { color: var(--muted); font-size: 0.91rem; }
+
+  /* ── PROJETS ── */
+  #projects { background: var(--bg); }
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.4rem;
+  }
+  .project-card {
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+    transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s;
+  }
+  .project-card:hover {
+    border-color: var(--purple);
+    box-shadow: 0 10px 32px rgba(124,77,255,0.1);
+    transform: translateY(-4px);
+  }
+  .project-thumb {
+    height: 150px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 3rem;
+    border-bottom: 1.5px solid var(--border);
+  }
+  .project-thumb.pt1 { background: linear-gradient(135deg, #EEF0FF, #E8F4FF); }
+  .project-thumb.pt2 { background: linear-gradient(135deg, #FFF0F0, #FFE8F5); }
+  .project-thumb.pt3 { background: linear-gradient(135deg, #F0FFF4, #E8FFEE); }
+  .project-thumb.pt4 { background: linear-gradient(135deg, #FFF8E8, #FFFAE0); }
+  .project-thumb.pt5 { background: linear-gradient(135deg, #E8F8FF, #EEF5FF); }
+  .project-thumb.pt6 { background: linear-gradient(135deg, #F5F0FF, #EEE8FF); }
+  .project-body { padding: 1.4rem; }
+  .project-body h3 {
+    font-family: var(--font-display);
+    font-size: 1.08rem;
+    margin-bottom: 0.45rem;
+    color: var(--text);
+  }
+  .project-body p { color: var(--muted); font-size: 0.86rem; margin-bottom: 0.9rem; }
+  .project-techs { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+  .tech-badge {
+    font-size: 0.68rem;
+    color: var(--muted);
+    border: 1px solid var(--border);
+    padding: 0.18rem 0.55rem;
+    border-radius: 50px;
+    background: var(--bg);
+    font-weight: 500;
+  }
+
+  /* ── CONTACT ── */
+  #contact { background: var(--surface); }
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 4rem;
+    align-items: start;
+  }
+  .contact-info h3 {
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    margin-bottom: 0.9rem;
+    color: var(--text);
+  }
+  .contact-info p { color: var(--muted); margin-bottom: 2rem; font-size: 0.95rem; }
+  .contact-links { display: flex; flex-direction: column; gap: 0.75rem; }
+  .contact-link {
+    display: flex; align-items: center; gap: 0.8rem;
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 0.9rem;
+    transition: color 0.2s;
+  }
+  .contact-link:hover { color: var(--purple); }
+  .contact-link-icon {
+    width: 34px; height: 34px;
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.9rem;
+    flex-shrink: 0;
+    background: var(--bg);
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .contact-link:hover .contact-link-icon { border-color: var(--purple); background: var(--surface2); }
+  .contact-form { display: flex; flex-direction: column; gap: 1rem; }
+  .form-group { display: flex; flex-direction: column; gap: 0.4rem; }
+  .form-group label {
+    font-size: 0.73rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--muted);
+    font-weight: 700;
+  }
+  .form-group input,
+  .form-group textarea {
+    background: var(--bg);
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    color: var(--text);
+    font-family: var(--font-body);
+    font-size: 0.93rem;
+    padding: 0.75rem 1rem;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .form-group input:focus,
+  .form-group textarea:focus { border-color: var(--purple); box-shadow: 0 0 0 3px rgba(124,77,255,0.08); }
+  .form-group textarea { resize: vertical; min-height: 120px; }
+
+  /* ── FOOTER ── */
+  footer {
+    text-align: center;
+    padding: 2.2rem 4rem;
+    border-top: 1.5px solid var(--border);
+    font-size: 0.8rem;
+    color: var(--muted);
+    background: var(--surface);
+  }
+  footer span { color: var(--purple); font-weight: 600; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    #hero, section { padding: 5rem 1.5rem 3rem; }
+    .about-grid, .contact-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+    .about-avatar { max-width: 180px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; transform: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">A. Ka</div>
+  <ul class="nav-links">
+    <li><a href="#about">À propos</a></li>
+    <li><a href="#skills">Compétences</a></li>
+    <li><a href="#experience">Expériences</a></li>
+    <li><a href="#projects">Projets</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-blob"></div>
+  <div class="hero-initials-bg">AK</div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">Étudiante Ingénieure en Informatique</div>
+    <h1>Aissatou <em>Ka</em></h1>
+    <p class="hero-desc">
+      Passionnée par les infrastructures cloud, le DevOps et les systèmes distribués.
+      Je conçois et déploie des architectures Kubernetes robustes et des pipelines CI/CD fiables.
+    </p>
+    <div class="btn-group">
+      <a href="#projects" class="btn btn-primary">Voir mes projets</a>
+      <a href="#contact" class="btn btn-outline">Me contacter</a>
+    </div>
+  </div>
+</section>
+
+<!-- À PROPOS -->
+<section id="about">
+  <div class="section-inner">
+    <div class="about-grid">
+      <div>
+        <div class="about-avatar">
+          <div class="avatar-initials">AK</div>
+        </div>
+      </div>
+      <div class="about-text">
+        <div class="section-header">
+          <div class="section-label">À propos</div>
+          <h2>Ingénieure en devenir,<br>builder par nature</h2>
+          <div class="divider"></div>
+        </div>
+        <p>Étudiante en informatique à l'Institut Supérieur de l'Informatique (ISI) de Dakar, je prépare mon mémoire de fin de cycle tout en effectuant un stage en entreprise axé sur le DevOps.</p>
+        <p>Je construis des infrastructures cloud complètes : cluster k3s/Kubernetes, monitoring avec Prometheus, Grafana et Loki, reverse proxy Traefik, et pipelines GitLab CI/CD. J'aime concevoir des systèmes fiables, observables et reproductibles.</p>
+        <p>Ma formation couvre aussi le réseau (OSPF, VLAN, STP), la virtualisation (Proxmox, EVE-NG), et le développement logiciel (Java/JavaFX, PHP).</p>
+        <div class="about-chips">
+          <span class="chip">Kubernetes / k3s</span>
+          <span class="chip">Linux · Ubuntu</span>
+          <span class="chip">CI/CD</span>
+          <span class="chip">Réseaux</span>
+          <span class="chip">Monitoring</span>
+          <span class="chip">Scrum / Agile</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COMPÉTENCES -->
+<section id="skills">
+  <div class="section-inner">
+    <div class="section-header">
+      <div class="section-label">Compétences</div>
+      <h2>Stack technique</h2>
+      <div class="divider"></div>
+    </div>
+    <div class="skills-grid">
+      <div class="skill-card">
+        <div class="skill-card-icon">⚙️</div>
+        <h3>Infrastructure & Cloud</h3>
+        <p>Déploiement et gestion de clusters Kubernetes sur VPS Ubuntu, configuration réseau et sécurité.</p>
+        <div class="skill-tags">
+          <span class="skill-tag">Kubernetes / k3s</span>
+          <span class="skill-tag">Docker</span>
+          <span class="skill-tag">UFW</span>
+          <span class="skill-tag">VPS</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-card-icon">🔁</div>
+        <h3>CI/CD & GitOps</h3>
+        <p>Pipelines d'intégration et déploiement continus avec GitLab CI et ArgoCD.</p>
+        <div class="skill-tags">
+          <span class="skill-tag">GitLab CI</span>
+          <span class="skill-tag">ArgoCD</span>
+          <span class="skill-tag">Git</span>
+          <span class="skill-tag">Helm</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-card-icon">📊</div>
+        <h3>Monitoring & Observabilité</h3>
+        <p>Stack de surveillance complète : métriques, logs et alertes pour des systèmes en production.</p>
+        <div class="skill-tags">
+          <span class="skill-tag">Prometheus</span>
+          <span class="skill-tag">Grafana</span>
+          <span class="skill-tag">Loki</span>
+          <span class="skill-tag">Promtail</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-card-icon">🌐</div>
+        <h3>Réseaux & Systèmes</h3>
+        <p>Conception et configuration de topologies réseau avancées en environnement académique et professionnel.</p>
+        <div class="skill-tags">
+          <span class="skill-tag">OSPF</span>
+          <span class="skill-tag">VLAN</span>
+          <span class="skill-tag">STP</span>
+          <span class="skill-tag">EVE-NG</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-card-icon">🖥️</div>
+        <h3>Développement</h3>
+        <p>Applications backend et frontend, avec une expérience en projets d'équipe et architecture MVC.</p>
+        <div class="skill-tags">
+          <span class="skill-tag">Java / JavaFX</span>
+          <span class="skill-tag">PHP / SOAP</span>
+          <span class="skill-tag">MySQL</span>
+          <span class="skill-tag">Hibernate</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-card-icon">📋</div>
+        <h3>Gestion de Projet</h3>
+        <p>Pilotage de projets en méthode Agile/Scrum, Product Owner sur des projets réels.</p>
+        <div class="skill-tags">
+          <span class="skill-tag">Scrum</span>
+          <span class="skill-tag">Jira</span>
+          <span class="skill-tag">Kanban</span>
+          <span class="skill-tag">ClickUp</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPÉRIENCES -->
+<section id="experience">
+  <div class="section-inner">
+    <div class="section-header">
+      <div class="section-label">Parcours</div>
+      <h2>Expériences & Formation</h2>
+      <div class="divider"></div>
+    </div>
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="timeline-meta">2024 — Présent</div>
+        <h3>Stage DevOps</h3>
+        <div class="timeline-company">Entreprise — Dakar, Sénégal</div>
+        <p>Déploiement d'une infrastructure DevOps complète sur VPS Ubuntu : cluster k3s, Traefik v3 en ingress, stack de monitoring (Prometheus, Grafana, Loki), mise en place de GitLab et ArgoCD, routing par domaine. Travail en autonomie, évalué par l'encadreur.</p>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-meta">2023 — 2024</div>
+        <h3>Product Owner — Projet FreeWait</h3>
+        <div class="timeline-company">ISI — Projet académique</div>
+        <p>Pilotage Scrum du projet FreeWait : gestion du backlog Jira, animation des Sprint Reviews et Rétrospectives, clôture de sprints et suivi de la vélocité de l'équipe.</p>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-meta">2022 — Présent</div>
+        <h3>Formation Ingénierie Informatique</h3>
+        <div class="timeline-company">Institut Supérieur de l'Informatique (ISI) — Dakar</div>
+        <p>Cycle d'ingénieur couvrant les réseaux, la virtualisation, le développement logiciel, la gestion de projet et les architectures cloud. Préparation du mémoire de fin de cycle en parallèle du stage.</p>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-meta">2023</div>
+        <h3>Déploiement Infrastructure AWS S3</h3>
+        <div class="timeline-company">TP Académique — M. Gadiaga</div>
+        <p>Hébergement d'un site statique "tp-afrimemoire" sur AWS S3 : configuration du bucket, politique IAM, activation de l'hébergement web statique. Production d'un rapport Word complet.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJETS -->
+<section id="projects">
+  <div class="section-inner">
+    <div class="section-header">
+      <div class="section-label">Réalisations</div>
+      <h2>Projets</h2>
+      <div class="divider"></div>
+    </div>
+    <div class="projects-grid">
+      <div class="project-card">
+        <div class="project-thumb pt1">🚀</div>
+        <div class="project-body">
+          <h3>Stack DevOps VPS</h3>
+          <p>Infrastructure Kubernetes complète sur Ubuntu 24.04 : ingress Traefik, monitoring, logging centralisé et GitOps.</p>
+          <div class="project-techs">
+            <span class="tech-badge">k3s</span>
+            <span class="tech-badge">Traefik v3</span>
+            <span class="tech-badge">Prometheus</span>
+            <span class="tech-badge">Grafana</span>
+            <span class="tech-badge">Loki</span>
+          </div>
+        </div>
+      </div>
+      <div class="project-card">
+        <div class="project-thumb pt2">📚</div>
+        <div class="project-body">
+          <h3>SenBibliothèque</h3>
+          <p>Application de gestion de bibliothèque développée en équipe avec Java/JavaFX, Hibernate et MySQL.</p>
+          <div class="project-techs">
+            <span class="tech-badge">Java</span>
+            <span class="tech-badge">JavaFX</span>
+            <span class="tech-badge">Hibernate</span>
+            <span class="tech-badge">MySQL</span>
+            <span class="tech-badge">GitHub</span>
+          </div>
+        </div>
+      </div>
+      <div class="project-card">
+        <div class="project-thumb pt3">🖥️</div>
+        <div class="project-body">
+          <h3>Lab Réseau EVE-NG</h3>
+          <p>Simulation de topologies réseau complexes : OSPF, EtherChannel LACP, STP, inter-VLAN routing.</p>
+          <div class="project-techs">
+            <span class="tech-badge">EVE-NG</span>
+            <span class="tech-badge">OSPF</span>
+            <span class="tech-badge">VLAN</span>
+            <span class="tech-badge">STP</span>
+            <span class="tech-badge">LACP</span>
+          </div>
+        </div>
+      </div>
+      <div class="project-card">
+        <div class="project-thumb pt4">☁️</div>
+        <div class="project-body">
+          <h3>Proxmox & Active Directory</h3>
+          <p>Virtualisation imbriquée sur Proxmox VE, déploiement d'Active Directory sur Windows Server 2019.</p>
+          <div class="project-techs">
+            <span class="tech-badge">Proxmox VE</span>
+            <span class="tech-badge">Windows Server 2019</span>
+            <span class="tech-badge">Active Directory</span>
+          </div>
+        </div>
+      </div>
+      <div class="project-card">
+        <div class="project-thumb pt5">🌍</div>
+        <div class="project-body">
+          <h3>Site Statique AWS S3</h3>
+          <p>Déploiement du site "tp-afrimemoire" sur Amazon S3 avec configuration IAM et hébergement web statique.</p>
+          <div class="project-techs">
+            <span class="tech-badge">AWS S3</span>
+            <span class="tech-badge">IAM</span>
+            <span class="tech-badge">HTML/CSS</span>
+          </div>
+        </div>
+      </div>
+      <div class="project-card">
+        <div class="project-thumb pt6">🔗</div>
+        <div class="project-body">
+          <h3>Web Service SOAP PHP</h3>
+          <p>Développement d'un web service SOAP en PHP avec MySQL, déployé sur Nginx/XAMPP.</p>
+          <div class="project-techs">
+            <span class="tech-badge">PHP</span>
+            <span class="tech-badge">SOAP</span>
+            <span class="tech-badge">MySQL</span>
+            <span class="tech-badge">Nginx</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-inner">
+    <div class="section-header">
+      <div class="section-label">Contact</div>
+      <h2>Travaillons ensemble</h2>
+      <div class="divider"></div>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-info">
+        <h3>Disponible pour<br>de nouvelles opportunités</h3>
+        <p>Étudiante en fin de cycle à ISI Dakar, ouverte à des missions DevOps, des collaborations sur des projets cloud/infra, ou tout simplement un échange technique.</p>
+        <div class="contact-links">
+          <a href="mailto:aissatou@exemple.com" class="contact-link">
+            <span class="contact-link-icon">✉</span>
+            aissatou@exemple.com
+          </a>
+          <a href="#" class="contact-link">
+            <span class="contact-link-icon">💼</span>
+            linkedin.com/in/aissatou-ka
+          </a>
+          <a href="#" class="contact-link">
+            <span class="contact-link-icon">🐙</span>
+            github.com/aissatou-ka
+          </a>
+          <a class="contact-link">
+            <span class="contact-link-icon">📍</span>
+            Dakar, Sénégal
+          </a>
+        </div>
+      </div>
+      <div>
+        <div class="contact-form">
+          <div class="form-group">
+            <label>Nom</label>
+            <input type="text" placeholder="Votre nom">
+          </div>
+          <div class="form-group">
+            <label>Email</label>
+            <input type="email" placeholder="votre@email.com">
+          </div>
+          <div class="form-group">
+            <label>Message</label>
+            <textarea placeholder="Votre message..."></textarea>
+          </div>
+          <button class="btn btn-primary" style="align-self:flex-start">Envoyer le message</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>Conçu & développé par <span>Aissatou Ka</span> · Dakar, Sénégal · 2025</p>
+</footer>
+
+</body>
+</html>
