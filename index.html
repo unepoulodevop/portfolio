@@ -69,23 +69,15 @@
     overflow: hidden;
     background: linear-gradient(135deg, #F7F5FF 60%, #FFE8E8 100%);
   }
-  .hero-blob {
+ .hero-blob {
     position: absolute; right: -80px; top: 50%;
     transform: translateY(-50%);
     width: clamp(380px, 50vw, 680px);
     height: clamp(380px, 50vw, 680px);
     border-radius: 60% 40% 55% 45% / 50% 60% 40% 50%;
-    background: linear-gradient(135deg, rgba(124,77,255,0.12), rgba(255,107,107,0.1));
     pointer-events: none;
-  }
- .hero-initials-bg {
-    position: absolute; right: 4rem; top: 50%;
-    transform: translateY(-50%);
-    width: clamp(380px, 50vw, 600px);
-    height: clamp(380px, 50vw, 600px);
-    pointer-events: none;
-    user-select: none;
-  }
+    overflow: hidden;
+}
   .hero-content { position: relative; z-index: 1; max-width: 680px; }
   .hero-eyebrow {
     color: var(--purple);
@@ -443,17 +435,16 @@
 
 <!-- HERO -->
 <section id="hero">
-  <div class="hero-blob"></div>
-  <div class="hero-initials-bg">
-      <img src="photo.jpg" alt="" style="
-          width: 100%;
-          height: 100%;
-          object-fit: cover;
-          border-radius: 60% 40% 55% 45% / 50% 60% 40% 50%;
-          filter: blur(2px);
-          opacity: 0.15;
-     ">
-  </div>
+  <div class="hero-blob">
+    <img src="photo.jpeg" alt="" style="
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 60% 40% 55% 45% / 50% 60% 40% 50%;
+      filter: blur(1.5px);
+      opacity: 0.5;
+   ">
+ </div>
   <div class="hero-content">
     <div class="hero-eyebrow">Étudiante Ingénieure en Informatique</div>
     <h1>Aissatou <em>Ka</em></h1>
