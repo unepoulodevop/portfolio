@@ -418,7 +418,31 @@
     * { transition: none !important; transform: none !important; }
   }
 </style>
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+<script>emailjs.init("xP5S2Dq_Av-TeoKot");</script>
 </head>
+<script>
+function sendEmail(e) {
+  e.preventDefault();
+  var btn = document.getElementById('contact-btn');
+  btn.textContent = 'Envoi en cours...';
+  btn.disabled = true;
+
+  emailjs.send("service_rpunqkg", "template_cz1kovf", {
+    from_name: document.getElementById('contact-name').value,
+    from_email: document.getElementById('contact-email').value,
+    message: document.getElementById('contact-message').value
+  })
+  .then(function() {
+    btn.textContent = 'Message envoyé ✓';
+    btn.style.background = 'var(--teal)';
+  })
+  .catch(function() {
+    btn.textContent = 'Erreur, réessaie';
+    btn.disabled = false;
+  });
+}
+</script>
 <body>
 
 <!-- NAV -->
@@ -711,9 +735,9 @@
         <h3>Disponible pour<br>de nouvelles opportunités</h3>
         <p>Étudiante en fin de cycle à ISI Dakar, ouverte à des missions DevOps, des collaborations sur des projets cloud/infra, ou tout simplement un échange technique.</p>
         <div class="contact-links">
-          <a href="mailto:aissatou@exemple.com" class="contact-link">
+          <a href="mailto:aissatou127@gmail.com" class="contact-link">
             <span class="contact-link-icon">✉</span>
-            aissatou@exemple.com
+            aissatouka127@gmail.com
           </a>
           <a href="#" class="contact-link">
             <span class="contact-link-icon">💼</span>
@@ -733,17 +757,17 @@
         <div class="contact-form">
           <div class="form-group">
             <label>Nom</label>
-            <input type="text" placeholder="Votre nom">
+            <input id="contact-name" type="text" placeholder="Votre nom">
           </div>
           <div class="form-group">
             <label>Email</label>
-            <input type="email" placeholder="votre@email.com">
+            <input id="contact-email" type="email" placeholder="votre@email.com">
           </div>
           <div class="form-group">
             <label>Message</label>
-            <textarea placeholder="Votre message..."></textarea>
+            <textarea id="contact-message" placeholder="Votre message..."></textarea>
           </div>
-          <button class="btn btn-primary" style="align-self:flex-start">Envoyer le message</button>
+          <button id="contact-btn" class="btn btn-primary" style="align-self:flex-start" onclick="sendEmail(event)">Envoyer le message</button>
         </div>
       </div>
     </div>
